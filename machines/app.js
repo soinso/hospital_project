@@ -121,7 +121,11 @@ class Viewer {
 
   attach(anim) {
     this.rig = {};
-    for (const [name, spec] of Object.entries(anim.rig.arms)) {
+    for (const [name, spec] of Object.entries(anim.rig.nodes ?? {})) {
+      const node = this.model.getObjectByName(name);
+      if (node) this.rig[name] = { node, origin: toYUp(spec.origin), axis: toYUp(spec.direction).normalize() };
+    }
+    for (const [name, spec] of Object.entries(anim.rig.arms ?? {})) {
       const node = this.model.getObjectByName(name);
       if (node) this.rig[name] = { node, origin: toYUp(spec.origin), axis: toYUp(spec.direction).normalize(), sign: spec.sign ?? 1 };
     }
@@ -135,7 +139,17 @@ class Viewer {
   pose(anim, track, frame) {
     if (!this.rig) return;
     const quaternion = new THREE.Quaternion();
-    anim.order.forEach((name, index) => {
+    (anim.nodeOrder ?? []).forEach((name, index) => {
+      const part = this.rig[name];
+      if (!part || !frame.n) return;
+      const [angle, x, y, z, ...hinge] = frame.n[index];
+      const axis = hinge.length === 6 ? toYUp(hinge.slice(0, 3)).normalize() : part.axis;
+      const origin = hinge.length === 6 ? toYUp(hinge.slice(3)) : part.origin;
+      quaternion.setFromAxisAngle(axis, THREE.MathUtils.degToRad(angle));
+      part.node.quaternion.copy(quaternion);
+      part.node.position.copy(origin).sub(origin.clone().applyQuaternion(quaternion)).add(toYUp([x, y, z]));
+    });
+    (anim.order ?? []).forEach((name, index) => {
       const part = this.rig[name];
       if (!part) return;
       quaternion.setFromAxisAngle(part.axis, THREE.MathUtils.degToRad(part.sign * frame.a[index]));
