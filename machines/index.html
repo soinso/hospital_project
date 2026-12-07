@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แบบเครื่องพับผ้า MfE02/2026</title>
+  <meta name="description" content="แบบจำลอง 3 มิติของเครื่องพับผ้าทุกแบบและทุกฉบับที่แก้ ของโครงงาน MfE02/2026">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.js",
+        "three/addons/": "./vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <button class="icon-button menu-button" type="button" aria-expanded="false" aria-controls="designs" id="menu-button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span class="visually-hidden">รายการแบบ</span>
+    </button>
+    <div class="brand">
+      <h1>แบบเครื่องพับผ้า</h1>
+      <p>โครงงาน MfE02/2026 · งานจ่ายผ้ากลาง โรงพยาบาลสงขลานครินทร์</p>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="designs" id="designs" aria-label="รายการแบบ" data-open="false"></nav>
+
+    <main class="main">
+      <section class="design-head">
+        <h2 id="design-title">กำลังโหลดรายการแบบ</h2>
+        <div class="row">
+          <div class="versions" id="versions" role="tablist" aria-label="ฉบับที่แก้"></div>
+          <label class="switch">
+            <input type="checkbox" id="compare-toggle">
+            <span>เทียบ 2 ฉบับ</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="viewers" id="viewers" data-compare="false"></section>
+
+      <section class="player" id="player" hidden>
+        <div class="player-row">
+          <button class="play" type="button" id="play" aria-label="หยุด">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-pause"><path d="M8 5v14M16 5v14"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-play"><path d="M7 5l12 7-12 7z"/></svg>
+          </button>
+          <input type="range" id="scrub" min="0" max="100" value="0" aria-label="ตำแหน่งในภาพเคลื่อนไหว">
+          <select id="speed" aria-label="ความเร็ว">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+          </select>
+        </div>
+        <div class="player-row">
+          <div class="cloths" id="cloths" role="radiogroup" aria-label="ชนิดผ้า"></div>
+          <label class="switch">
+            <input type="checkbox" id="xray">
+            <span>มองทะลุ</span>
+          </label>
+        </div>
+        <p class="caption" id="caption" aria-live="polite"></p>
+      </section>
+
+      <section class="cards" id="cards"></section>
+    </main>
+  </div>
+
+  <template id="viewer-template">
+    <article class="viewer">
+      <div class="viewer-bar">
+        <select class="viewer-version" aria-label="ฉบับในช่องนี้"></select>
+        <button class="icon-button reset" type="button" aria-label="คืนมุมมอง">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4"/></svg>
+        </button>
+      </div>
+      <div class="stage">
+        <canvas></canvas>
+        <div class="status" data-state="loading">
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="status-text">กำลังโหลดแบบจำลอง</p>
+          <button class="retry" type="button">ลองใหม่</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,3 +1,5 @@
+> แบบจำลอง 3 มิติของเครื่องพับผ้าทุกแบบและทุกฉบับที่แก้ อยู่ที่ `machines/` เปิดดูได้ที่ https://soinso.github.io/hospital_project/machines/
+
 > สไลด์ MfE02/2026 ความก้าวหน้าครั้งที่ 1 ย้ายไปอยู่ที่ `mfe02-2026/index.html` ส่วน `index.html` ที่ราก คือสไลด์ Chikuwa CFP Phase 2
 
 # MfE02/2026 ความก้าวหน้าครั้งที่ 1
