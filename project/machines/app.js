@@ -202,7 +202,14 @@ class Viewer {
 function clothGeometry(strips) {
   const positions = [];
   const indices = [];
-  for (const [axis, v0, v1, flat] of strips) {
+  for (const strip of strips) {
+    if (strip[0] === "q") {
+      const base = positions.length / 3;
+      for (let i = 0; i < 12; i += 3) positions.push(strip[1 + i], strip[3 + i], -strip[2 + i]);
+      indices.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      continue;
+    }
+    const [axis, v0, v1, flat] = strip;
     const base = positions.length / 3;
     const count = flat.length / 2;
     for (let i = 0; i < count; i += 1) {
